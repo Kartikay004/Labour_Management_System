@@ -19,7 +19,11 @@ const connectDB = async () => {
       process.exit(1);
     }
 
-    console.warn(`[Database] Standard MongoDB connection to ${connString} failed (${initialError.message}).`);
+    const redactedConnString = connString.replace(
+      /(mongodb(?:\+srv)?:\/\/[^:/?#]+:)(.+)(@[^/?#]+)/,
+      '$1***$3'
+    );
+    console.warn(`[Database] Standard MongoDB connection to ${redactedConnString} failed (${initialError.message}).`);
     console.log('[Database] Initializing embedded In-Memory MongoDB Server for development...');
 
     try {

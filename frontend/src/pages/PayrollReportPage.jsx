@@ -153,32 +153,34 @@ export const PayrollReportPage = () => {
         </div>
 
         {/* Custom date range inputs */}
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-400 font-medium">Custom Range:</span>
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <span className="text-xs text-slate-400 font-medium hidden sm:inline">Custom Range:</span>
           <input
             type="date"
+            aria-label="Start Date"
             value={startDate}
             onChange={(e) => {
               setStartDate(e.target.value);
               setPreset('custom');
             }}
-            className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
+            className="flex-1 min-w-[130px] sm:flex-initial rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
           />
           <span className="text-xs text-slate-400">to</span>
           <input
             type="date"
+            aria-label="End Date"
             value={endDate}
             onChange={(e) => {
               setEndDate(e.target.value);
               setPreset('custom');
             }}
-            className="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
+            className="flex-1 min-w-[130px] sm:flex-initial rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-indigo-500 focus:outline-none"
           />
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none"
           >
             <option value="Active">Active Workers</option>
             <option value="Archived">Archived Workers</option>
@@ -189,42 +191,131 @@ export const PayrollReportPage = () => {
 
       {/* Grand Totals Bar */}
       {report?.totals && (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Personnel</p>
-            <p className="mt-1 text-lg font-black text-slate-900">{report.labourerCount} Workers</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-slate-900">{report.labourerCount} Workers</p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Payable Days</p>
-            <p className="mt-1 text-lg font-black text-slate-900">{report.totals.payableDays} Days</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-slate-900">{report.totals.payableDays} Days</p>
           </div>
 
-          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 shadow-sm">
+          <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-indigo-700">Gross Wages</p>
-            <p className="mt-1 text-lg font-black text-indigo-900">{formatINR(report.totals.earnedWages)}</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-indigo-900 break-words">{formatINR(report.totals.earnedWages)}</p>
           </div>
 
-          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 shadow-sm">
+          <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-amber-700">Advances Deducted</p>
-            <p className="mt-1 text-lg font-black text-amber-900">{formatINR(report.totals.advances)}</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-amber-900 break-words">{formatINR(report.totals.advances)}</p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Wage Payments</p>
-            <p className="mt-1 text-lg font-black text-slate-900">{formatINR(report.totals.wagePayments)}</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-slate-900 break-words">{formatINR(report.totals.wagePayments)}</p>
           </div>
 
-          <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 shadow-sm">
+          <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-3.5 shadow-sm min-w-0">
             <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Total Net Payable</p>
-            <p className="mt-1 text-lg font-black text-emerald-950">{formatINR(report.totals.netPayable)}</p>
+            <p className="mt-1 text-base sm:text-lg font-black text-emerald-950 break-words">{formatINR(report.totals.netPayable)}</p>
           </div>
         </div>
       )}
 
-      {/* Payroll Master Table */}
+      {/* Payroll Master (Mobile Cards + Desktop/Print Table) */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="divide-y divide-slate-100 md:hidden print:hidden">
+          {loading ? (
+            <div className="py-10 text-center text-xs text-slate-400">
+              <div className="flex flex-col items-center gap-2">
+                <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                <span>Aggregating master payroll records...</span>
+              </div>
+            </div>
+          ) : !report?.rows || report.rows.length === 0 ? (
+            <div className="py-10 px-4 text-center text-xs text-slate-400">
+              No workforce records available for this period.
+            </div>
+          ) : (
+            report.rows.map((row) => (
+              <div key={row.labourerId} className="p-4 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-slate-900 truncate">{row.name}</p>
+                    <p className="text-[11px] text-slate-500 font-mono">
+                      {row.code} · ₹{row.defaultDailyWage}/day
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => navigate(`/ledger/${row.labourerId}`)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 shrink-0"
+                  >
+                    <Eye className="h-3.5 w-3.5" />
+                    <span>Passbook</span>
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-slate-50 p-2 text-center text-[11px]">
+                  <div>
+                    <p className="text-[10px] text-slate-400">Full</p>
+                    <p className="font-bold text-emerald-700">{row.attendance.fullDays}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-400">Half</p>
+                    <p className="font-bold text-amber-700">{row.attendance.halfDays}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-400">Absent</p>
+                    <p className="font-bold text-rose-600">{row.attendance.absentDays}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-slate-400">Payable</p>
+                    <p className="font-black text-slate-900">{row.attendance.payableDays}d</p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Gross:</span>
+                    <span className="font-bold text-slate-900">{formatINR(row.attendance.earnedWages)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Advances:</span>
+                    <span className="font-semibold text-amber-600">
+                      {row.transactions.advances > 0 ? formatINR(row.transactions.advances) : '-'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Paid Out:</span>
+                    <span className="font-semibold text-slate-700">
+                      {row.transactions.wagePayments > 0 ? formatINR(row.transactions.wagePayments) : '-'}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-500">Net:</span>
+                    <span
+                      className={`font-mono font-bold ${
+                        row.closingBalance > 0
+                          ? 'text-emerald-700'
+                          : row.closingBalance < 0
+                          ? 'text-amber-700'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      {formatINR(row.closingBalance)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop & Print Table View */}
+        <div className="hidden md:block print:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>

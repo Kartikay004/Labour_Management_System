@@ -7,7 +7,7 @@ export const Layout = () => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900 antialiased">
+    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900 antialiased overflow-x-hidden">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col z-40">
         <Sidebar />
@@ -29,7 +29,7 @@ export const Layout = () => {
       {/* Main Content Area */}
       <div className="flex flex-1 flex-col lg:pl-64 min-w-0">
         <Navbar onOpenSidebar={() => setMobileSidebarOpen(true)} />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-7xl mx-auto">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 w-full max-w-7xl mx-auto">
           <Outlet />
         </main>
       </div>

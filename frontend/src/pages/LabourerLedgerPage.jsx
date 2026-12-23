@@ -143,9 +143,9 @@ export const LabourerLedgerPage = () => {
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black tracking-tight text-slate-900">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 break-words">
                 {labourer.name}
               </h1>
               <span className="rounded-lg bg-indigo-50 px-2.5 py-0.5 font-mono text-xs font-bold text-indigo-700 border border-indigo-200">
@@ -198,7 +198,7 @@ export const LabourerLedgerPage = () => {
 
       {/* Worker Profile Card */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Standard Daily Wage</p>
             <p className="mt-1 text-lg font-black text-slate-900">₹{labourer.defaultDailyWage}/day</p>
@@ -219,57 +219,56 @@ export const LabourerLedgerPage = () => {
       </div>
 
       {/* Financial Summary KPIs */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Days Worked</p>
-          <p className="mt-1 text-xl font-black text-slate-900">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">Days Worked</p>
+          <p className="mt-1 text-lg sm:text-xl font-black text-slate-900">
             {summary.attendance.payableDays} Days
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">
+          <p className="mt-1 text-[10px] sm:text-[11px] text-slate-400">
             {summary.attendance.fullDays} Full · {summary.attendance.halfDays} Half
           </p>
         </div>
 
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Gross Wages Earned</p>
-          <p className="mt-1 text-xl font-black text-indigo-900">
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 sm:p-4 shadow-sm min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-indigo-700">Gross Wages Earned</p>
+          <p className="mt-1 text-lg sm:text-xl font-black text-indigo-900 break-words">
             {formatINR(summary.attendance.earnedWages)}
           </p>
-          <p className="mt-1 text-[11px] text-indigo-600">Total payable credits</p>
+          <p className="mt-1 text-[10px] sm:text-[11px] text-indigo-600">Total payable credits</p>
         </div>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700">Advances Deducted</p>
-          <p className="mt-1 text-xl font-black text-amber-900">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3.5 sm:p-4 shadow-sm min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-700">Advances Deducted</p>
+          <p className="mt-1 text-lg sm:text-xl font-black text-amber-900 break-words">
             {formatINR(summary.transactions.advances)}
           </p>
-          <p className="mt-1 text-[11px] text-amber-600">Cash / UPI advances</p>
+          <p className="mt-1 text-[10px] sm:text-[11px] text-amber-600">Cash / UPI advances</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Wages Paid</p>
-          <p className="mt-1 text-xl font-black text-slate-900">
+        <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm min-w-0">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">Wages Paid</p>
+          <p className="mt-1 text-lg sm:text-xl font-black text-slate-900 break-words">
             {formatINR(summary.transactions.wagePayments)}
           </p>
-          <p className="mt-1 text-[11px] text-slate-400">Disbursed installments</p>
+          <p className="mt-1 text-[10px] sm:text-[11px] text-slate-400">Disbursed installments</p>
         </div>
 
         <div
-          className={`rounded-2xl border p-4 shadow-sm col-span-2 sm:col-span-1 ${
-            closingBalance > 0
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-              : closingBalance < 0
+          className={`rounded-2xl border p-3.5 sm:p-4 shadow-sm col-span-2 lg:col-span-1 min-w-0 ${closingBalance > 0
+            ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
+            : closingBalance < 0
               ? 'border-amber-300 bg-amber-50 text-amber-900'
               : 'border-slate-200 bg-slate-50 text-slate-900'
-          }`}
+            }`}
         >
-          <p className="text-[11px] font-bold uppercase tracking-wider">
+          <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
             {closingBalance > 0 ? 'Net Payable Balance' : closingBalance < 0 ? 'Excess Advance' : 'Settled Balance'}
           </p>
-          <p className="mt-1 text-2xl font-black">
+          <p className="mt-1 text-xl sm:text-2xl font-black break-words">
             {formatINR(Math.abs(closingBalance))}
           </p>
-          <p className="mt-1 text-[11px]">
+          <p className="mt-1 text-[10px] sm:text-[11px]">
             {closingBalance > 0 ? 'Owed to worker' : closingBalance < 0 ? 'Worker owes company' : 'Zero balance'}
           </p>
         </div>
@@ -277,7 +276,7 @@ export const LabourerLedgerPage = () => {
 
       {/* Passbook Chronological Ledger Table */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 bg-slate-50/80 px-6 py-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-b border-slate-200 bg-slate-50/80 px-4 sm:px-6 py-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="text-sm font-bold text-slate-900">Chronological Passbook Entries</h2>
             <p className="text-xs text-slate-500">
@@ -285,20 +284,22 @@ export const LabourerLedgerPage = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 no-print">
-            <span className="text-xs text-slate-400 font-medium">Filter Period:</span>
+          <div className="flex flex-wrap items-center gap-2 no-print">
+            <span className="text-xs text-slate-400 font-medium hidden sm:inline">Filter Period:</span>
             <input
               type="date"
+              aria-label="Start Date"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+              className="flex-1 min-w-[130px] sm:flex-initial rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
             />
             <span className="text-xs text-slate-400">to</span>
             <input
               type="date"
+              aria-label="End Date"
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
+              className="flex-1 min-w-[130px] sm:flex-initial rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs text-slate-700"
             />
             {(startDate || endDate) && (
               <button
@@ -314,7 +315,89 @@ export const LabourerLedgerPage = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="divide-y divide-slate-100 md:hidden print:hidden">
+          {startDate && (
+            <div className="flex items-center justify-between bg-slate-50/70 px-4 py-3 text-xs font-semibold text-slate-600">
+              <span>Opening ({startDate})</span>
+              <span className="font-mono font-bold text-slate-900">{formatINR(openingBalance)}</span>
+            </div>
+          )}
+
+          {entries.length === 0 ? (
+            <div className="py-10 px-4 text-center text-xs text-slate-400">
+              No attendance or financial transactions recorded in this period.
+            </div>
+          ) : (
+            entries.map((entry) => (
+              <div key={entry.id} className="p-4 space-y-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs font-bold text-slate-900">{entry.date}</span>
+                      <span
+                        className={`inline-flex rounded px-1.5 py-0.5 text-[10px] font-bold ${entry.category === 'Attendance'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : entry.type === 'Advance'
+                            ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                            : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                          }`}
+                      >
+                        {entry.category}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-semibold text-slate-700">
+                      {entry.type}
+                      {entry.payableDays !== undefined && (
+                        <span className="ml-1.5 text-slate-500 font-mono text-[10px]">
+                          ({entry.payableDays}d @ ₹{entry.rate})
+                        </span>
+                      )}
+                      {entry.paymentMethod && (
+                        <span className="ml-1.5 text-slate-500 text-[10px]">
+                          via {entry.paymentMethod}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="text-right shrink-0">
+                    {entry.credit > 0 && (
+                      <p className="text-xs font-bold text-emerald-600">+{formatINR(entry.credit)}</p>
+                    )}
+                    {entry.debit > 0 && (
+                      <p className="text-xs font-bold text-rose-600">-{formatINR(entry.debit)}</p>
+                    )}
+                    <p className="text-[11px] font-mono font-bold text-slate-600 mt-0.5">
+                      Bal: {formatINR(entry.runningBalance)}
+                    </p>
+                  </div>
+                </div>
+
+                {entry.remarks && (
+                  <p className="text-[11px] text-slate-400 italic">{entry.remarks}</p>
+                )}
+              </div>
+            ))
+          )}
+
+          <div className="flex items-center justify-between bg-slate-50 border-t-2 border-slate-200 px-4 py-3 text-xs font-bold text-slate-900">
+            <span>Closing Net Balance</span>
+            <span
+              className={`font-mono text-sm font-black ${closingBalance > 0
+                ? 'text-emerald-700'
+                : closingBalance < 0
+                  ? 'text-amber-700'
+                  : 'text-slate-700'
+                }`}
+            >
+              {formatINR(closingBalance)}
+            </span>
+          </div>
+        </div>
+
+        {/* Desktop & Print Table View */}
+        <div className="hidden md:block print:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
@@ -356,13 +439,12 @@ export const LabourerLedgerPage = () => {
 
                     <td className="px-3 py-3">
                       <span
-                        className={`inline-flex rounded px-2 py-0.5 text-[10px] font-bold ${
-                          entry.category === 'Attendance'
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : entry.type === 'Advance'
+                        className={`inline-flex rounded px-2 py-0.5 text-[10px] font-bold ${entry.category === 'Attendance'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : entry.type === 'Advance'
                             ? 'bg-amber-50 text-amber-700 border border-amber-200'
                             : 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                        }`}
+                          }`}
                       >
                         {entry.category}
                       </span>
@@ -404,8 +486,8 @@ export const LabourerLedgerPage = () => {
                           entry.runningBalance > 0
                             ? 'text-emerald-700'
                             : entry.runningBalance < 0
-                            ? 'text-amber-700'
-                            : 'text-slate-600'
+                              ? 'text-amber-700'
+                              : 'text-slate-600'
                         }
                       >
                         {formatINR(entry.runningBalance)}
@@ -433,8 +515,8 @@ export const LabourerLedgerPage = () => {
                       closingBalance > 0
                         ? 'text-emerald-700'
                         : closingBalance < 0
-                        ? 'text-amber-700'
-                        : 'text-slate-700'
+                          ? 'text-amber-700'
+                          : 'text-slate-700'
                     }
                   >
                     {formatINR(closingBalance)}
@@ -460,7 +542,7 @@ export const LabourerLedgerPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-700 tracking-wide mb-1">
                 Settlement Amount (₹) *
@@ -490,7 +572,7 @@ export const LabourerLedgerPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-700 tracking-wide mb-1">
                 Payment Method

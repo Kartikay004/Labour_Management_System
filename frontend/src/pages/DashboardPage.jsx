@@ -158,10 +158,10 @@ export const DashboardPage = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
           <button
             onClick={() => navigate('/attendance')}
-            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-500 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-500 transition-colors"
           >
             <CalendarCheck className="h-4 w-4" />
             <span>Mark Daily Attendance</span>
@@ -169,7 +169,7 @@ export const DashboardPage = () => {
 
           <button
             onClick={() => setIsTxModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
           >
             <Wallet className="h-4 w-4 text-emerald-600" />
             <span>Record Advance / Payment</span>
@@ -235,22 +235,22 @@ export const DashboardPage = () => {
           </Link>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-xl bg-slate-50 p-3.5">
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Days Worked</p>
-            <p className="mt-1 text-lg font-bold text-slate-900">{periodSummary.payableDays} Days</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
+          <div className="rounded-xl bg-slate-50 p-3 sm:p-3.5 min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Days Worked</p>
+            <p className="mt-1 text-base sm:text-lg font-bold text-slate-900 break-words">{periodSummary.payableDays} Days</p>
           </div>
-          <div className="rounded-xl bg-slate-50 p-3.5">
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Gross Wages Earned</p>
-            <p className="mt-1 text-lg font-bold text-slate-900">{formatINR(periodSummary.earnedWages)}</p>
+          <div className="rounded-xl bg-slate-50 p-3 sm:p-3.5 min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Gross Wages Earned</p>
+            <p className="mt-1 text-base sm:text-lg font-bold text-slate-900 break-words">{formatINR(periodSummary.earnedWages)}</p>
           </div>
-          <div className="rounded-xl bg-slate-50 p-3.5">
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Advances Disbursed</p>
-            <p className="mt-1 text-lg font-bold text-amber-600">{formatINR(periodSummary.advances)}</p>
+          <div className="rounded-xl bg-slate-50 p-3 sm:p-3.5 min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Advances Disbursed</p>
+            <p className="mt-1 text-base sm:text-lg font-bold text-amber-600 break-words">{formatINR(periodSummary.advances)}</p>
           </div>
-          <div className="rounded-xl bg-slate-50 p-3.5">
-            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Wages Paid Out</p>
-            <p className="mt-1 text-lg font-bold text-indigo-600">{formatINR(periodSummary.wagePayments)}</p>
+          <div className="rounded-xl bg-slate-50 p-3 sm:p-3.5 min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Wages Paid Out</p>
+            <p className="mt-1 text-base sm:text-lg font-bold text-indigo-600 break-words">{formatINR(periodSummary.wagePayments)}</p>
           </div>
         </div>
       </div>
@@ -258,18 +258,18 @@ export const DashboardPage = () => {
       {/* Interactive Charts Grid */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Attendance Trend Chart */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">Daily Attendance Trends</h2>
               <p className="text-xs text-slate-500">Present vs Half Day vs Absent</p>
             </div>
-            <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600">
+            <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600 shrink-0">
               Last 14 Days
             </span>
           </div>
 
-          <div className="h-64 w-full">
+          <div className="h-56 sm:h-64 w-full">
             {charts?.attendanceTrend?.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={charts.attendanceTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
@@ -298,18 +298,18 @@ export const DashboardPage = () => {
         </div>
 
         {/* Daily Financial Trend Chart */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <h2 className="text-sm font-bold text-slate-900">Daily Financial Trend</h2>
               <p className="text-xs text-slate-500">Wages Earned vs Payouts Made (₹)</p>
             </div>
-            <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600">
+            <span className="rounded-lg bg-slate-100 px-2 py-1 text-[11px] font-medium text-slate-600 shrink-0">
               INR Cashflow
             </span>
           </div>
 
-          <div className="h-64 w-full">
+          <div className="h-56 sm:h-64 w-full">
             {charts?.financialTrend?.length > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={charts.financialTrend} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
@@ -385,19 +385,19 @@ export const DashboardPage = () => {
           <div className="mt-3 divide-y divide-slate-100">
             {todayAttendance?.length > 0 ? (
               todayAttendance.map((att) => (
-                <div key={att._id} className="flex items-center justify-between py-2.5">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">
+                <div key={att._id} className="flex items-center justify-between gap-2 py-2.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">
                       {att.labourerId?.name ? att.labourerId.name[0] : 'W'}
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">{att.labourerId?.name}</p>
-                      <p className="text-[11px] text-slate-500 font-mono">{att.labourerId?.labourerId}</p>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 truncate">{att.labourerId?.name}</p>
+                      <p className="text-[11px] text-slate-500 font-mono truncate">{att.labourerId?.labourerId}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col sm:flex-row items-end sm:items-center gap-1 sm:gap-3 shrink-0">
                     <StatusBadge status={att.status} size="xs" />
-                    <span className="text-xs font-semibold text-slate-900 w-16 text-right">
+                    <span className="text-xs font-semibold text-slate-900 text-right whitespace-nowrap">
                       {formatINR(att.earnedAmount)}
                     </span>
                   </div>
@@ -438,10 +438,10 @@ export const DashboardPage = () => {
           <div className="mt-3 divide-y divide-slate-100">
             {recentTransactions?.length > 0 ? (
               recentTransactions.map((tx) => (
-                <div key={tx._id} className="flex items-center justify-between py-2.5">
-                  <div className="flex items-center gap-3">
+                <div key={tx._id} className="flex items-center justify-between gap-2 py-2.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <div
-                      className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
                         tx.type === 'Advance'
                           ? 'bg-amber-100 text-amber-700'
                           : tx.type === 'Wage Payment'
@@ -451,17 +451,17 @@ export const DashboardPage = () => {
                     >
                       <Receipt className="h-4 w-4" />
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">{tx.labourerId?.name}</p>
-                      <p className="text-[11px] text-slate-500">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 truncate">{tx.labourerId?.name}</p>
+                      <p className="text-[11px] text-slate-500 truncate">
                         {tx.transactionDate} · {tx.paymentMethod}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-col sm:flex-row items-end sm:items-center gap-1 sm:gap-3 shrink-0">
                     <StatusBadge status={tx.type} size="xs" />
                     <span
-                      className={`text-xs font-bold w-20 text-right ${
+                      className={`text-xs font-bold text-right whitespace-nowrap ${
                         tx.type === 'Advance'
                           ? 'text-amber-600'
                           : tx.type === 'Wage Payment'
@@ -510,7 +510,7 @@ export const DashboardPage = () => {
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">
                 Transaction Type *
@@ -544,7 +544,7 @@ export const DashboardPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">
                 Date *

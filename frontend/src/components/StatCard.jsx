@@ -59,26 +59,26 @@ const StatCard = ({
   return (
     <div
       onClick={onClick}
-      className={`group relative overflow-hidden rounded-2xl border ${scheme.border} bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${scheme.glow} ${
+      className={`group relative overflow-hidden rounded-2xl border ${scheme.border} bg-white p-4 sm:p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${scheme.glow} ${
         onClick ? 'cursor-pointer' : ''
       }`}
     >
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{value}</h3>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-[11px] sm:text-xs font-semibold tracking-wide text-slate-500 uppercase">{title}</p>
+          <h3 className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 break-words">{value}</h3>
           {subtitle && (
-            <p className="mt-1 text-xs text-slate-500 flex items-center gap-1.5">{subtitle}</p>
+            <p className="mt-1 text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5">{subtitle}</p>
           )}
         </div>
-        <div className="flex flex-col items-end gap-2">
+        <div className="flex flex-col items-end gap-2 shrink-0">
           {Icon && (
-            <div className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-sm ${scheme.iconBg}`}>
-              <Icon className="h-5 w-5" />
+            <div className={`flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-xl shadow-sm ${scheme.iconBg}`}>
+              <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
           )}
           {badge && (
-            <span className="inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium bg-slate-100 text-slate-700">
+            <span className="inline-flex items-center rounded-md px-2 py-0.5 text-[10px] sm:text-xs font-medium bg-slate-100 text-slate-700 whitespace-nowrap">
               {badge}
             </span>
           )}

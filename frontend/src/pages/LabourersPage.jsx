@@ -266,7 +266,7 @@ export const LabourersPage = () => {
 
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-500 transition-colors"
+          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 hover:bg-indigo-500 transition-colors"
         >
           <UserPlus className="h-4 w-4" />
           <span>Register New Labour</span>
@@ -286,16 +286,16 @@ export const LabourersPage = () => {
           />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Status Filter */}
-          <div className="flex rounded-xl bg-slate-100 p-1">
+          <div className="flex flex-1 sm:flex-initial rounded-xl bg-slate-100 p-1">
             {['Active', 'Archived', 'All'].map((s) => (
               <button
                 key={s}
                 onClick={() => setStatusFilter(s)}
-                className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${statusFilter === s
-                    ? 'bg-white text-indigo-600 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                className={`flex-1 sm:flex-initial rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${statusFilter === s
+                  ? 'bg-white text-indigo-600 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
                   }`}
               >
                 {s}
@@ -307,7 +307,7 @@ export const LabourersPage = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
+            className="w-full sm:w-auto rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none"
           >
             <option value="name">Sort: Name</option>
             <option value="labourerId">Sort: ID</option>
@@ -317,9 +317,120 @@ export const LabourersPage = () => {
         </div>
       </div>
 
-      {/* Labourers Table */}
+      {/* Labourers List (Mobile Cards + Desktop Table) */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <div className="overflow-x-auto">
+        {/* Mobile Card View */}
+        <div className="divide-y divide-slate-100 md:hidden">
+          {loading ? (
+            <div className="py-10 text-center text-xs text-slate-400">
+              <div className="flex flex-col items-center gap-2">
+                <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                <span>Loading labourers roster...</span>
+              </div>
+            </div>
+          ) : labourers.length === 0 ? (
+            <div className="py-10 px-4 text-center text-xs text-slate-400">
+              No labourers found matching your filter criteria.
+            </div>
+          ) : (
+            labourers.map((lab) => (
+              <div key={lab._id} className="p-4 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 font-bold text-indigo-700 text-xs">
+                      {lab.name ? lab.name[0].toUpperCase() : 'L'}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-900 truncate">{lab.name}</p>
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600">
+                          {lab.labourerId}
+                        </span>
+                        <span className="text-[11px] font-semibold text-slate-600">
+                          ₹{lab.defaultDailyWage}/day
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <StatusBadge status={lab.status} size="xs" />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-center">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase text-slate-400">Days</p>
+                    <p className="text-xs font-bold text-slate-800">{lab.totalPayableDays}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase text-slate-400">Earned</p>
+                    <p className="text-xs font-bold text-slate-900">{formatINR(lab.totalEarned)}</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase text-slate-400">Advances</p>
+                    <p className="text-xs font-bold text-amber-600">{formatINR(lab.totalAdvances)}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 pt-1">
+                  <span
+                    className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold ${lab.closingBalance > 0
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : lab.closingBalance < 0
+                        ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                        : 'bg-slate-100 text-slate-600'
+                      }`}
+                  >
+                    {lab.closingBalance > 0
+                      ? `Payable ${formatINR(lab.closingBalance)}`
+                      : lab.closingBalance < 0
+                        ? `Advance Due ${formatINR(Math.abs(lab.closingBalance))}`
+                        : 'Settled ₹0'}
+                  </span>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => navigate(`/ledger/${lab._id}`)}
+                      title="View Ledger Passbook"
+                      className="rounded-lg p-1.5 text-slate-500 hover:bg-indigo-50 hover:text-indigo-600"
+                    >
+                      <Eye className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleOpenTx(lab)}
+                      title="Record Advance / Wage Payment"
+                      className="rounded-lg p-1.5 text-slate-500 hover:bg-emerald-50 hover:text-emerald-600"
+                    >
+                      <Wallet className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleOpenEdit(lab)}
+                      title="Edit Worker Profile"
+                      className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+                    >
+                      <Edit2 className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleToggleArchive(lab)}
+                      title={lab.status === 'Active' ? 'Archive Worker' : 'Restore Worker'}
+                      className="rounded-lg p-1.5 text-slate-500 hover:bg-amber-50 hover:text-amber-600"
+                    >
+                      {lab.status === 'Active' ? <Archive className="h-4 w-4" /> : <RotateCcw className="h-4 w-4" />}
+                    </button>
+                    <button
+                      onClick={() => handleDeleteCheck(lab)}
+                      title="Delete Worker"
+                      className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               <tr>
@@ -399,10 +510,10 @@ export const LabourersPage = () => {
                     <td className="px-3 py-3.5">
                       <span
                         className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-bold ${lab.closingBalance > 0
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                            : lab.closingBalance < 0
-                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                              : 'bg-slate-100 text-slate-600'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : lab.closingBalance < 0
+                            ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                            : 'bg-slate-100 text-slate-600'
                           }`}
                       >
                         {lab.closingBalance > 0
@@ -507,7 +618,7 @@ export const LabourersPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-700 tracking-wide mb-1">
                 Default Daily Wage (₹ INR) *
@@ -610,7 +721,7 @@ export const LabourersPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold uppercase text-slate-700 tracking-wide mb-1">
                 Default Daily Wage (₹ INR) *
@@ -691,7 +802,7 @@ export const LabourersPage = () => {
         subtitle={`Current Balance: ${formatINR(txTargetLab?.closingBalance || 0)}`}
       >
         <form onSubmit={handleTxSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">
                 Transaction Type *
@@ -725,7 +836,7 @@ export const LabourersPage = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wide mb-1">
                 Date *

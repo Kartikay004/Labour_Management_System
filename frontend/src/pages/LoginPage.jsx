@@ -75,7 +75,7 @@ export const LoginPage = () => {
       </div>
 
       {/* Right Form Panel */}
-      <div className="flex flex-1 flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
+      <div className="flex flex-1 flex-col justify-center px-5 py-8 sm:px-12 lg:px-20">
         <div className="mx-auto w-full max-w-sm">
           {/* Mobile brand header */}
           <div className="flex items-center gap-3 lg:hidden mb-8">

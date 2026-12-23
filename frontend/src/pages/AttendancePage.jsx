@@ -219,28 +219,26 @@ export const AttendancePage = () => {
           </p>
         </div>
 
-        <div className="flex rounded-xl bg-slate-200/70 p-1">
+        <div className="grid grid-cols-2 sm:flex rounded-xl bg-slate-200/70 p-1 w-full sm:w-auto">
           <button
             onClick={() => setActiveTab('mark')}
-            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === 'mark'
-                ? 'bg-white text-indigo-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-3 sm:px-4 py-2 text-xs font-bold transition-all ${activeTab === 'mark'
+              ? 'bg-white text-indigo-600 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
-            <CalendarCheck2 className="h-4 w-4" />
-            <span>Mark Daily Roster</span>
+            <CalendarCheck2 className="h-4 w-4 shrink-0" />
+            <span className="truncate">Mark Daily Roster</span>
           </button>
           <button
             onClick={() => setActiveTab('history')}
-            className={`flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === 'history'
-                ? 'bg-white text-indigo-600 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg px-3 sm:px-4 py-2 text-xs font-bold transition-all ${activeTab === 'history'
+              ? 'bg-white text-indigo-600 shadow-sm'
+              : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
-            <History className="h-4 w-4" />
-            <span>Attendance History</span>
+            <History className="h-4 w-4 shrink-0" />
+            <span className="truncate">Attendance History</span>
           </button>
         </div>
       </div>
@@ -353,9 +351,106 @@ export const AttendancePage = () => {
             </div>
           </div>
 
-          {/* Roster Table */}
+          {/* Roster List (Mobile Cards + Desktop Table) */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
+            {/* Mobile Card View */}
+            <div className="divide-y divide-slate-100 md:hidden">
+              {loading ? (
+                <div className="py-10 text-center text-xs text-slate-400">
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                    <span>Loading daily roster for {selectedDate}...</span>
+                  </div>
+                </div>
+              ) : roster.length === 0 ? (
+                <div className="py-10 px-4 text-center text-xs text-slate-400">
+                  No active labourers configured. Add labourers in the Labourers Directory.
+                </div>
+              ) : (
+                roster.map((worker, idx) => (
+                  <div
+                    key={worker.labourerId}
+                    className={`p-4 space-y-3 ${worker.status === 'Present'
+                      ? 'bg-emerald-50/30'
+                      : worker.status === 'Half Day'
+                        ? 'bg-amber-50/30'
+                        : worker.status === 'Absent'
+                          ? 'bg-rose-50/30'
+                          : ''
+                      }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">
+                          {worker.name[0]}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-slate-900 truncate">{worker.name}</p>
+                          <span className="font-mono text-[10px] text-slate-500">{worker.code}</span>
+                        </div>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">Earned</p>
+                        <p className="text-sm font-extrabold text-slate-900">{formatINR(worker.earnedAmount)}</p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5">
+                      {[
+                        { label: 'Present', val: 'Present', color: 'emerald' },
+                        { label: 'Half Day', val: 'Half Day', color: 'amber' },
+                        { label: 'Absent', val: 'Absent', color: 'rose' }
+                      ].map((btn) => {
+                        const active = worker.status === btn.val;
+                        return (
+                          <button
+                            key={btn.val}
+                            type="button"
+                            onClick={() => handleWorkerStatusChange(idx, btn.val)}
+                            className={`rounded-lg py-2 text-xs font-bold transition-all ${active
+                              ? btn.color === 'emerald'
+                                ? 'bg-emerald-600 text-white shadow-sm'
+                                : btn.color === 'amber'
+                                  ? 'bg-amber-500 text-white shadow-sm'
+                                  : 'bg-rose-600 text-white shadow-sm'
+                              : 'bg-slate-100 text-slate-600'
+                              }`}
+                          >
+                            {btn.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      <div className="relative">
+                        <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-2.5 text-xs text-slate-400">
+                          ₹
+                        </span>
+                        <input
+                          type="number"
+                          min="0"
+                          aria-label="Wage rate"
+                          value={worker.wageSnapshot ?? worker.defaultDailyWage}
+                          onChange={(e) => handleWageSnapshotChange(idx, e.target.value)}
+                          className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-6 pr-2.5 text-xs font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Remarks (e.g. Overtime 1 hr...)"
+                        value={worker.remarks || ''}
+                        onChange={(e) => handleRemarksChange(idx, e.target.value)}
+                        className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-indigo-500 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <tr>
@@ -386,15 +481,14 @@ export const AttendancePage = () => {
                     roster.map((worker, idx) => (
                       <tr
                         key={worker.labourerId}
-                        className={`transition-colors ${
-                          worker.status === 'Present'
-                            ? 'bg-emerald-50/20 hover:bg-emerald-50/40'
-                            : worker.status === 'Half Day'
+                        className={`transition-colors ${worker.status === 'Present'
+                          ? 'bg-emerald-50/20 hover:bg-emerald-50/40'
+                          : worker.status === 'Half Day'
                             ? 'bg-amber-50/20 hover:bg-amber-50/40'
                             : worker.status === 'Absent'
-                            ? 'bg-rose-50/20 hover:bg-rose-50/40'
-                            : 'hover:bg-slate-50/70'
-                        }`}
+                              ? 'bg-rose-50/20 hover:bg-rose-50/40'
+                              : 'hover:bg-slate-50/70'
+                          }`}
                       >
                         {/* Worker Identity */}
                         <td className="py-3 pl-6 pr-3">
@@ -425,15 +519,14 @@ export const AttendancePage = () => {
                                   key={btn.val}
                                   type="button"
                                   onClick={() => handleWorkerStatusChange(idx, btn.val)}
-                                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${
-                                    active
-                                      ? btn.color === 'emerald'
-                                        ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
-                                        : btn.color === 'amber'
+                                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all ${active
+                                    ? btn.color === 'emerald'
+                                      ? 'bg-emerald-600 text-white shadow-sm shadow-emerald-600/30 ring-2 ring-emerald-600/20'
+                                      : btn.color === 'amber'
                                         ? 'bg-amber-500 text-white shadow-sm shadow-amber-500/30 ring-2 ring-amber-500/20'
                                         : 'bg-rose-600 text-white shadow-sm shadow-rose-600/30 ring-2 ring-rose-600/20'
-                                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                                  }`}
+                                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                                    }`}
                                 >
                                   {btn.label}
                                 </button>
@@ -481,7 +574,7 @@ export const AttendancePage = () => {
             </div>
 
             {/* Bottom Save Action Bar */}
-            <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 sm:px-6 py-4">
               <div className="text-xs text-slate-500">
                 <span>Total Earned for {selectedDate}: </span>
                 <span className="font-bold text-slate-900">{formatINR(currentTotalEarned)}</span>
@@ -490,7 +583,7 @@ export const AttendancePage = () => {
                 type="button"
                 onClick={handleSaveAttendance}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 hover:bg-indigo-500 disabled:opacity-50 transition-colors"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 sm:py-2 text-xs font-bold text-white shadow-md shadow-indigo-600/25 hover:bg-indigo-500 disabled:opacity-50 transition-colors"
               >
                 <Save className="h-4 w-4" />
                 <span>{saving ? 'Saving...' : 'Save & Commit Attendance'}</span>
@@ -502,7 +595,7 @@ export const AttendancePage = () => {
         /* History Tab */
         <div className="space-y-4">
           {/* History Filters */}
-          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
                 Start Date
@@ -562,9 +655,73 @@ export const AttendancePage = () => {
             </div>
           </div>
 
-          {/* History Records Table */}
+          {/* History Records (Mobile Cards + Desktop Table) */}
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="overflow-x-auto">
+            {/* Mobile Card View */}
+            <div className="divide-y divide-slate-100 md:hidden">
+              {historyLoading ? (
+                <div className="py-10 text-center text-xs text-slate-400">
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="h-6 w-6 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" />
+                    <span>Loading attendance logs...</span>
+                  </div>
+                </div>
+              ) : historyRecords.length === 0 ? (
+                <div className="py-10 px-4 text-center text-xs text-slate-400">
+                  No attendance records found for the selected date range.
+                </div>
+              ) : (
+                historyRecords.map((r) => (
+                  <div key={r._id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-slate-900 truncate">{r.labourerId?.name}</p>
+                        <p className="text-[11px] text-slate-500 font-mono">
+                          {r.attendanceDate} · {r.labourerId?.labourerId}
+                        </p>
+                      </div>
+                      <StatusBadge status={r.status} size="xs" />
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-2.5 text-center">
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">Rate</p>
+                        <p className="text-xs font-semibold text-slate-700">₹{r.wageSnapshot}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">Earned</p>
+                        <p className="text-xs font-bold text-slate-900">{formatINR(r.earnedAmount)}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase text-slate-400">Taken</p>
+                        <p className={`text-xs font-bold ${r.moneyTaken > 0 ? 'text-amber-700' : 'text-slate-400'}`}>
+                          {r.moneyTaken > 0 ? formatINR(r.moneyTaken) : '-'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {r.moneyTaken > 0 && (
+                      <p className="text-[11px] text-slate-500">
+                        {r.advanceTaken > 0 && r.wagePaid > 0
+                          ? `Taken: ${formatINR(r.advanceTaken)} Adv · ${formatINR(r.wagePaid)} Paid`
+                          : r.moneyTakenDetails?.length === 1
+                            ? `Taken: ${r.moneyTakenDetails[0].type} · ${r.moneyTakenDetails[0].paymentMethod}`
+                            : r.advanceTaken > 0
+                              ? 'Taken: Advance'
+                              : 'Taken: Wage Payment'}
+                      </p>
+                    )}
+
+                    {r.remarks && (
+                      <p className="text-[11px] text-slate-500 italic">Note: {r.remarks}</p>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table View */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <tr>
@@ -635,10 +792,10 @@ export const AttendancePage = () => {
                                 {r.advanceTaken > 0 && r.wagePaid > 0
                                   ? `${formatINR(r.advanceTaken)} Adv · ${formatINR(r.wagePaid)} Paid`
                                   : r.moneyTakenDetails?.length === 1
-                                  ? `${r.moneyTakenDetails[0].type} · ${r.moneyTakenDetails[0].paymentMethod}`
-                                  : r.advanceTaken > 0
-                                  ? 'Advance'
-                                  : 'Wage Payment'}
+                                    ? `${r.moneyTakenDetails[0].type} · ${r.moneyTakenDetails[0].paymentMethod}`
+                                    : r.advanceTaken > 0
+                                      ? 'Advance'
+                                      : 'Wage Payment'}
                               </p>
                             </div>
                           ) : (
